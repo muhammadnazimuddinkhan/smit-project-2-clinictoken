@@ -94,7 +94,10 @@ document.addEventListener('DOMContentLoaded', function() {
       const statusClass = 'status-' + t.status;
       html += '<div style="display:flex;justify-content:space-between;padding:6px 12px;border-bottom:1px solid #eee;">';
       html += '<span>' + t.token + ' - ' + t.name + ' (' + t.phone + ') <span class="' + statusClass + '">' + t.status + '</span></span>';
-      html += '<button class="cancel-btn" data-token="' + t.token + '" style="margin-left:8px;background:#ffcccc;color:#b71c1c;border:none;padding:4px 8px;border-radius:3px;font-size:12px;cursor:pointer;">Cancel</button>';
+      // Only show cancel button for waiting tokens (R4: only waiting tokens can be cancelled)
+      if (t.status === 'waiting') {
+        html += '<button class="cancel-btn" data-token="' + t.token + '" style="margin-left:8px;background:#ffcccc;color:#b71c1c;border:none;padding:4px 8px;border-radius:3px;font-size:12px;cursor:pointer;">Cancel</button>';
+      }
       html += '</div>';
     });
     listEl.innerHTML = html || '<p>No tokens waiting</p>';
