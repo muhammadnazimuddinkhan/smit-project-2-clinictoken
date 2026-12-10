@@ -23,3 +23,4 @@
 
 - [x] Task 8 (R7+persist): ui.js saves/loads tokens from localStorage; createClinic reads saved tokens
   - Check: after refresh, createClinic({tokens: saved}) restores previous state
+  - [x] Implement R8: keep token numbers unique and sequential; never reuse cancelled or otherwise previously issued numbers.
