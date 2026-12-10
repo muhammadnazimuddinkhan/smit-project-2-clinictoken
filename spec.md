@@ -17,6 +17,7 @@ A simple clinic token system where patients get numbers, wait to be called, and 
 - R5: "Call next" picks the lowest waiting token and marks it called.
 - R6: If something is refused, or nobody is waiting, nothing changes and the page shows a clear message.
 - R7: The data is still there after refreshing the page.
+R8: Token numbers must remain unique and in increasing order. Once a token number is assigned, it can never be reused, even if the patient cancels their booking.
 
 ## Edge cases
 - Same phone creating two waiting tokens (R2 violation)

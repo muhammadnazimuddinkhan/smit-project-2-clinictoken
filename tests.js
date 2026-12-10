@@ -29,4 +29,8 @@ test("T8 (R6) Nobody waiting gives a clear message", () => {
 });
 
 // MY TESTS (write these after the client change)
-// test("T9 (R8) ...", () => { ... });
+// test("T9 (R8) Token numbers never reuse cancelled tokens", () => {
+//   const c = createClinic({ limit: 10 });
+//   c.book(p(1)); c.book(p(2)); c.cancel(2);
+//   const r = c.book(p(3)); accepted(r); equal(r.token, 3, "Token should be 3, not 2");
+// });
