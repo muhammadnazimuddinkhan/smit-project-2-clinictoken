@@ -51,6 +51,9 @@ function setupClinic(clinic, displayFn) {
       } else {
         showMessage(result.error, 'error');
       }
+      // Enable/disable call button based on remaining waiting tokens
+      const waiting = clinic.getTokens().some(t => t.status === 'waiting');
+      callBtn.disabled = !waiting;
     });
   }
 }
@@ -101,6 +104,13 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   display(clinic.getTokens());
+
+  // Enable/disable call button initially based on waiting tokens
+  const waiting = clinic.getTokens().some(t => t.status === 'waiting');
+  const callBtn = document.getElementById('callNext');
+  if (callBtn) {
+    callBtn.disabled = !waiting;
+  }
 
   // Save to localStorage whenever tokens change
   window.addEventListener('beforeunload', function() {
